@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremiumShop - বাংলাদেশের সেরা অনলাইন শপিং</title>
+    
+    <!-- Bootstrap 5 (Free CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Bangla & English (Free) -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Owl Carousel (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            color: var(--dark);
+            background-color: #ffffff;
+        }
+        
+        .bangla {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        /* Top Announcement Bar */
+        .top-announcement {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        /* Header Styles */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .search-box {
+            position: relative;
+            max-width: 500px;
+        }
+        
+        .search-box input {
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+        
+        .header-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .header-icon:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        /* Navigation */
+        .main-nav {
+            background: var(--dark);
+        }
+        
+        .nav-link-custom {
+            color: white !important;
+            padding: 15px 20px !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link-custom:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+            color: white;
+            padding: 80px 0;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        /* Categories */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--dark);
+            display: block;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            height: 150px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--primary);
+        }
+        
+        .category-name {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .old-price {
+            font-size: 16px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .product-rating i {
+            color: var(--accent);
+            font-size: 14px;
+        }
+        
+        .btn-add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-add-to-cart:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Features Section */
+        .features {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 40px;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #334155;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .search-box {
+                margin: 15px 0;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .cart-modal.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .cart-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Announcement Bar -->
+<div class="top-announcement">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <i class="fas fa-shipping-fast"></i>
+                <span class="bangla ms-2">১০০০+ টাকার অর্ডারে নিখরচায় ডেলিভারি</span>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <i class="fas fa-phone-alt"></i>
+                <span class="bangla ms-2">হেল্পলাইন: ০৯৬৩৮-১১১-১১১</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="row align-items-center py-3">
+            <!-- Logo -->
+            <div class="col-lg-2 col-md-3 col-6">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown"></i> Premium<span>Shop</span>
+                </a>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="col-lg-5 col-md-6 d-none d-md-block">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="আপনি কি খুঁজছেন? (যেমন: স্মার্টফোন, ল্যাপটপ, শাড়ি)" class="bangla">
+                </div>
+            </div>
+            
+            <!-- Header Icons -->
+            <div class="col-lg-5 col-md-3 col-6">
+                <div class="d-flex justify-content-end gap-3">
+                    <a href="#" class="header-icon" id="userIcon">
+                        <i class="fas fa-user-circle fa-lg"></i>
+                        <span class="bangla" style="font-size: 12px;">অ্যাকাউন্ট</span>
+                    </a>
+                    
+                    <a href="#" class="header-icon">
+                        <i class="fas fa-heart fa-lg"></i>
+                        <span class="bangla" style="font-size: 12px;">পছন্দ</span>
+                    </a>
+                    
+                    <a href="#" class="header-icon position-relative" id="cartIcon">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span class="bangla" style="font-size: 12px;">কার্ট</span>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mobile Search -->
+            <div class="col-12 d-md-none mt-3">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="পণ্য খুঁজুন..." class="bangla">
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <ul class="nav">
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom bangla" href="#">
+                    <i class="fas fa-home me-2"></i> হোম
+                </a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link nav-link-custom bangla dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-list me-2"></i> ক্যাটাগরি
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item bangla" href="#">স্মার্টফোন</a></li>
+                    <li><a class="dropdown-item bangla" href="#">ল্যাপটপ</a></li>
+                    <li><a class="dropdown-item bangla" href="#">ফ্যাশন</a></li>
+                    <li><a class="dropdown-item bangla" href="#">ইলেকট্রনিক্স</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom bangla" href="#">
+                    <i class="fas fa-bolt me-2"></i> ট্রেন্ডিং
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom bangla" href="#">
+                    <i class="fas fa-tag me-2"></i> অফার
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom bangla" href="#">
+                    <i class="fas fa-star me-2"></i> প্রিমিয়াম
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link nav-link-custom bangla" href="#">
+                    <i class="fas fa-question-circle me-2"></i> সাহায্য
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Slider -->
+<section class="hero-slider" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title bangla animate-fade-in">আপনার শপিং অভিজ্ঞতা হবে প্রিমিয়াম</h1>
+                <p class="hero-subtitle bangla animate-fade-in">১০০% অথেনটিক প্রোডাক্ট, নিখরচায় ডেলিভারি এবং ৭ দিনের রিটার্ন পলিসি</p>
+                <a href="#products" class="btn-primary-custom animate-fade-in">
+                    <i class="fas fa-shopping-bag me-2"></i> শপিং শুরু করুন
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="py-5">
+    
+    <!-- Featured Categories -->
+    <section class="container mb-5">
+        <h2 class="section-title text-center bangla">জনপ্রিয় ক্যাটাগরি</h2>
+        
+        <div class="row g-4">
+            <!-- Category 1 -->
+            <div class="col-md-3 col-6">
+                <a href="#" class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="category-name bangla">স্মার্টফোন</div>
+                </a>
+            </div>
+            
+            <!-- Category 2 -->
+            <div class="col-md-3 col-6">
+                <a href="#" class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="category-name bangla">ল্যাপটপ</div>
+                </a>
+            </div>
+            
+            <!-- Category 3 -->
+            <div class="col-md-3 col-6">
+                <a href="#" class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="category-name bangla">ফ্যাশন</div>
+                </a>
+            </div>
+            
+            <!-- Category 4 -->
+            <div class="col-md-3 col-6">
+                <a href="#" class="category-card">
+                    <div class="category-img">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-name bangla">ঘরোয়া সামগ্রী</div>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section class="container mb-5" id="products">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title bangla">বিশেষ অফার</h2>
+            <a href="#" class="text-primary bangla text-decoration-none">
+                সব পণ্য দেখুন <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+        
+        <div class="row g-4" id="featuredProducts">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="container mb-5">
+        <div class="features">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h5 class="bangla mb-2">নিখরচায় ডেলিভারি</h5>
+                        <p class="text-muted bangla small">১০০০+ টাকার অর্ডারে</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="bangla mb-2">১০০% নিরাপদ</h5>
+                        <p class="text-muted bangla small">সিকিউর পেমেন্ট</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h5 class="bangla mb-2">৭ দিন ফেরত</h5>
+                        <p class="text-muted bangla small">কোনো ঝামেলা ছাড়াই</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5 class="bangla mb-2">২৪/৭ সাপোর্ট</h5>
+                        <p class="text-muted bangla small">আমরা আছি আপনার পাশে</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recently Viewed -->
+    <section class="container mb-5">
+        <h2 class="section-title bangla">সম্প্রতি দেখা পণ্য</h2>
+        
+        <div class="row g-4" id="recentProducts">
+            <!-- Will be loaded if user views products -->
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Company Info -->
+            <div class="col-lg-4">
+                <h3 class="footer-title bangla">PremiumShop</h3>
+                <p class="bangla text-light mb-4">বাংলাদেশের সেরা অনলাইন শপিং প্ল্যাটফর্ম। ১০০% অথেনটিক পণ্য, নিরাপদ শপিং এবং সেরা কাস্টমার সার্ভিস।</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-4">
+                <h4 class="footer-title bangla">লিংক</h4>
+                <div class="footer-links">
+                    <a href="#" class="bangla">হোম</a>
+                    <a href="#" class="bangla">আমাদের সম্পর্কে</a>
+                    <a href="#" class="bangla">ক্যাটাগরি</a>
+                    <a href="#" class="bangla">প্রাইভেসি পলিসি</a>
+                </div>
+            </div>
+            
+            <!-- Customer Service -->
+            <div class="col-lg-2 col-md-4">
+                <h4 class="footer-title bangla">সেবা</h4>
+                <div class="footer-links">
+                    <a href="#" class="bangla">আমার অ্যাকাউন্ট</a>
+                    <a href="#" class="bangla">ট্র্যাক অর্ডার</a>
+                    <a href="#" class="bangla">সাহায্য</a>
+                    <a href="#" class="bangla">যোগাযোগ</a>
+                </div>
+            </div>
+            
+            <!-- Contact -->
+            <div class="col-lg-4 col-md-4">
+                <h4 class="footer-title bangla">যোগাযোগ</h4>
+                <div class="footer-links">
+                    <p class="bangla text-light mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i> গুলশান ১, ঢাকা
+                    </p>
+                    <p class="bangla text-light mb-2">
+                        <i class="fas fa-phone me-2"></i> ০৯৬৩৮-১১১-১১১
+                    </p>
+                    <p class="bangla text-light mb-2">
+                        <i class="fas fa-envelope me-2"></i> support@premiumshop.com
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-4" style="border-color: #475569;">
+        
+        <div class="row">
+            <div class="col-md-6">
+                <p class="bangla text-light mb-0">&copy; ২০২৩ PremiumShop. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <img src="https://i.ibb.co/Qfvn4z6/payment.png" alt="পেমেন্ট অপশন" height="30" style="filter: brightness(0) invert(1);">
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Cart Modal -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-modal" id="cartModal">
+    <div class="p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="bangla m-0">আপনার কার্ট</h4>
+            <button class="btn btn-close" id="closeCart"></button>
+        </div>
+        
+        <div id="cartItems">
+            <!-- Cart items will be loaded here -->
+            <div class="text-center py-5">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <p class="bangla text-muted">আপনার কার্ট খালি</p>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <div class="d-flex justify-content-between mb-3">
+                <span class="bangla">মোট</span>
+                <span class="fw-bold" id="cartTotal">৳ ০</span>
+            </div>
+            <button class="btn btn-primary w-100 py-3 bangla" id="checkoutBtn">
+                <i class="fas fa-shopping-bag me-2"></i> চেকআউট করুন
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<!-- Main JavaScript -->
+<script>
+    // Featured Products Data
+    const featuredProducts = [
+        {
+            id: 1,
+            name: "স্যামসাং গ্যালাক্সি S23 আল্ট্রা",
+            price: 115999,
+            oldPrice: 165000,
+            image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            rating: 4.5,
+            badge: "30% ছাড়"
+        },
+        {
+            id: 2,
+            name: "এপেল ম্যাকবুক প্রো M2",
+            price: 245000,
+            oldPrice: null,
+            image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            rating: 5,
+            badge: "নতুন"
+        },
+        {
+            id: 3,
+            name: "নাইক এয়ার জর্ডান 1",
+            price: 15999,
+            oldPrice: 18500,
+            image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            rating: 4,
+            badge: null
+        },
+        {
+            id: 4,
+            name: "এপেল ওয়াচ সিরিজ 8",
+            price: 55999,
+            oldPrice: null,
+            image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            rating: 4.5,
+            badge: "স্টক শেষ"
+        }
+    ];
+
+    // Cart Data
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+
+    // DOM Ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load Featured Products
+        loadFeaturedProducts();
+        
+        // Load Recently Viewed
+        loadRecentlyViewed();
+        
+        // Update Cart Count
+        updateCartCount();
+        
+        // Setup Event Listeners
+        setupEventListeners();
+        
+        // Initialize Carousel
+        $('.owl-carousel').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 2 },
+                1000: { items: 3 }
+            }
+        });
+    });
+
+    // Load Featured Products
+    function loadFeaturedProducts() {
+        const container = document.getElementById('featuredProducts');
+        container.innerHTML = '';
+        
+        featuredProducts.forEach(product => {
+            const productHTML = `
+                <div class="col-md-3 col-6">
+                    <div class="product-card">
+                        ${product.badge ? `<div class="product-badge bangla">${product.badge}</div>` : ''}
+                        <div class="product-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h6 class="product-title bangla">${product.name}</h6>
+                            <div class="product-price">
+                                <span class="current-price bangla">৳${product.price.toLocaleString()}</span>
+                                ${product.oldPrice ? `<span class="old-price bangla">৳${product.oldPrice.toLocaleString()}</span>` : ''}
+                            </div>
+                            <div class="product-rating">
+                                ${getRatingStars(product.rating)}
+                                <span class="bangla small">(${product.rating})</span>
+                            </div>
+                            <button class="btn-add-to-cart bangla" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus me-2"></i> কার্টে যোগ করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += productHTML;
+        });
+    }
+
+    // Get Rating Stars
+    function getRatingStars(rating) {
+        let stars = '';
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 !== 0;
+        
+        for (let i = 0; i < fullStars; i++) {
+            stars += '<i class="fas fa-star"></i>';
+        }
+        
+        if (hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+        }
+        
+        const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+        for (let i = 0; i < emptyStars; i++) {
+            stars += '<i class="far fa-star"></i>';
+        }
+        
+        return stars;
+    }
+
+    // Add to Cart Function
+    function addToCart(productId) {
+        const product = featuredProducts.find(p => p.id === productId);
+        
+        if (product.badge === 'স্টক শেষ') {
+            alert('দুঃখিত, এই পণ্যটি স্টকে নেই!');
+            return;
+        }
+        
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                ...product,
+                quantity: 1
+            });
+        }
+        
+        // Save to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Update UI
+        updateCartCount();
+        
+        // Show Success Message
+        showNotification(`${product.name} কার্টে যোগ করা হয়েছে!`);
+        
+        // Add to Recently Viewed
+        addToRecentlyViewed(product);
+    }
+
+    // Show Notification
+    function showNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = 'position-fixed top-0 end-0 m-3 p-3 bg-success text-white rounded shadow';
+        notification.style.zIndex = '9999';
+        notification.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>
+            <span class="bangla">${message}</span>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+
+    // Update Cart Count
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    // Setup Event Listeners
+    function setupEventListeners() {
+        // Cart Icon Click
+        document.getElementById('cartIcon').addEventListener('click', function(e) {
+            e.preventDefault();
+            openCart();
+        });
+        
+        // Close Cart
+        document.getElementById('closeCart').addEventListener('click', closeCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+        
+        // Checkout Button
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('আপনার কার্ট খালি!');
+                return;
+            }
+            alert('চেকআউট পেজে যাচ্ছেন...');
+            closeCart();
+        });
+        
+        // Search Functionality
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    alert(`"${query}" এর জন্য খোঁজা হচ্ছে...`);
+                    // In real app, redirect to search results page
+                }
+            }
+        });
+    }
+
+    // Open Cart Modal
+    function openCart() {
+        document.getElementById('cartModal').classList.add('active');
+        document.getElementById('cartOverlay').classList.add('active');
+        loadCartItems();
+    }
+
+    // Close Cart Modal
+    function closeCart() {
+        document.getElementById('cartModal').classList.remove('active');
+        document.getElementById('cartOverlay').classList.remove('active');
+    }
+
+    // Load Cart Items
+    function loadCartItems() {
+        const container = document.getElementById('cartItems');
+        const totalElement = document.getElementById('cartTotal');
+        
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                    <p class="bangla text-muted">আপনার কার্ট খালি</p>
+                </div>
+            `;
+            totalElement.textContent = '৳ ০';
+            return;
+        }
+        
+        let total = 0;
+        container.innerHTML = '';
+        
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            
+            const itemHTML = `
+                <div class="cart-item mb-3 p-3 border rounded">
+                    <div class="row align-items-center">
+                        <div class="col-3">
+                            <img src="${item.image}" alt="${item.name}" class="img-fluid rounded">
+                        </div>
+                        <div class="col-6">
+                            <h6 class="bangla mb-1">${item.name}</h6>
+                            <p class="mb-1 bangla">৳${item.price.toLocaleString()}</p>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, -1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="mx-2 bangla">${item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, 1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-3 text-end">
+                            <h6 class="bangla mb-0">৳${itemTotal.toLocaleString()}</h6>
+                            <button class="btn btn-sm btn-danger mt-2" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += itemHTML;
+        });
+        
+        totalElement.textContent = `৳ ${total.toLocaleString()}`;
+    }
+
+    // Update Quantity
+    function updateQuantity(productId, change) {
+        const item = cart.find(item => item.id === productId);
+        
+        if (item) {
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update UI
+            updateCartCount();
+            loadCartItems();
+        }
+    }
+
+    // Remove from Cart
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        loadCartItems();
+        showNotification('পণ্যটি কার্ট থেকে সরানো হয়েছে!');
+    }
+
+    // Add to Recently Viewed
+    function addToRecentlyViewed(product) {
+        // Remove if already exists
+        recentlyViewed = recentlyViewed.filter(p => p.id !== product.id);
+        
+        // Add to beginning
+        recentlyViewed.unshift(product);
+        
+        // Keep only last 4 items
+        recentlyViewed = recentlyViewed.slice(0, 4);
+        
+        // Save to localStorage
+        localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed));
+        
+        // Update UI
+        loadRecentlyViewed();
+    }
+
+    // Load Recently Viewed
+    function loadRecentlyViewed() {
+        const container = document.getElementById('recentProducts');
+        
+        if (recentlyViewed.length === 0) {
+            container.innerHTML = `
+                <div class="col-12 text-center py-4">
+                    <p class="bangla text-muted">আপনি এখনো কোনো পণ্য দেখেননি</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        recentlyViewed.forEach(product => {
+            const productHTML = `
+                <div class="col-md-3 col-6">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h6 class="product-title bangla">${product.name}</h6>
+                            <div class="product-price">
+                                <span class="current-price bangla">৳${product.price.toLocaleString()}</span>
+                            </div>
+                            <button class="btn-add-to-cart bangla" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus me-2"></i> আবার কিনুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += productHTML;
+        });
+    }
+
+    // User Account Modal (Basic)
+    document.getElementById('userIcon').addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('লগইন/রেজিস্টার পেজে যাচ্ছেন...\n\nইমেইল: demo@premiumshop.com\nপাসওয়ার্ড: demo123');
+    });
+</script>
+
+</body>
+</html>
